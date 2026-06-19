@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "1781856712006",
+    "billNo": "VCS-712005",
+    "timestamp": "19/06/2026, 13:41:52",
+    "customerName": "Valued Customer",
+    "customerPhone": "-",
+    "items": [
+      {
+        "id": "1781856706894",
+        "type": "kaadai",
+        "nameTa": "காடை",
+        "nameEn": "Quail",
+        "rate": 40,
+        "quantity": 10,
+        "amount": 400,
+        "isByWeight": false
+      }
+    ],
+    "subtotal": 400,
+    "discount": 0,
+    "netTotal": 400
+  }
+]
