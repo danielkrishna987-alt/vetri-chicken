@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>வெற்றி சிக்கன் ஸ்டால் | Vetri Chicken Stall - Billing</title>
+    <!-- Google Fonts: Outfit for numbers and English, Latha/Mukta for Tamil compatibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Mukta+Malar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header no-print">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i data-lucide="calculator"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>வெற்றி சிக்கன் ஸ்டால்</h1>
+                    <p>VETRI CHICKEN STALL • BILLING SYSTEM</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="date-time-display">
+                    <i data-lucide="calendar"></i>
+                    <span id="current-date-time">Loading...</span>
+                </div>
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-content no-print">
+            
+            <!-- LEFT PANEL: RATES & ADD TO BILL -->
+            <section class="left-panel">
+                
+                <!-- Daily Rates Config -->
+                <div class="card rates-card">
+                    <div class="card-header">
+                        <i data-lucide="trending-up" class="header-icon text-accent"></i>
+                        <h2>இன்றைய விலை நிலவரம் (Daily Rates)</h2>
+                    </div>
+                    <div class="rates-grid">
+                        <div class="rate-input-group">
+                            <label for="rate-broiler">பிராய்லர் / Broiler (1 Kg)</label>
+                            <div class="input-prefix">
+                                <span>₹</span>
+                                <input type="number" id="rate-broiler" min="0" value="220">
+                            </div>
+                        </div>
+                        <div class="rate-input-group">
+                            <label for="rate-naatukoli">நாட்டுக்கோழி / Country (1 Kg)</label>
+                            <div class="input-prefix">
+                                <span>₹</span>
+                                <input type="number" id="rate-naatukoli" min="0" value="450">
+                            </div>
+                        </div>
+                        <div class="rate-input-group">
+                            <label for="rate-turkey">வான்கோழி / Turkey (1 Kg)</label>
+                            <div class="input-prefix">
+                                <span>₹</span>
+                                <input type="number" id="rate-turkey" min="0" value="600">
+                            </div>
+                        </div>
+                        <div class="rate-input-group">
+                            <label for="rate-kaadai">காடை / Quail (1 Piece)</label>
+                            <div class="input-prefix">
+                                <span>₹</span>
+                                <input type="number" id="rate-kaadai" min="0" value="40">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="save-rates-btn" class="btn btn-secondary btn-sm">
+                            <i data-lucide="save"></i> விலையைச் சேமி (Save Rates)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Item Form -->
+                <div class="card billing-form-card">
+                    <div class="card-header">
+                        <i data-lucide="shopping-bag" class="header-icon text-primary"></i>
+                        <h2>பொருள் சேர்க்க (Add Item)</h2>
+                    </div>
+                    <form id="billing-form">
+                        <div class="form-group">
+                            <label>வகையைத் தேர்ந்தெடுக்கவும் (Select Bird Type)</label>
+                            <div class="bird-selector-grid">
+                                <input type="radio" name="bird-type" id="bird-broiler" value="broiler" checked>
+                                <label for="bird-broiler" class="bird-btn">
+                                    <span class="icon">🐔</span>
+                                    <span class="label-ta">பிராய்லர்</span>
+                                    <span class="label-en">Broiler</span>
+                                </label>
+
+                                <input type="radio" name="bird-type" id="bird-naatukoli" value="naatukoli">
+                                <label for="bird-naatukoli" class="bird-btn">
+                                    <span class="icon">🐓</span>
+                                    <span class="label-ta">நாட்டுக்கோழி</span>
+                                    <span class="label-en">Country</span>
+                                </label>
+
+                                <input type="radio" name="bird-type" id="bird-turkey" value="turkey">
+                                <label for="bird-turkey" class="bird-btn">
+                                    <span class="icon">🦃</span>
+                                    <span class="label-ta">வான்கோழி</span>
+                                    <span class="label-en">Turkey</span>
+                                </label>
+
+                                <input type="radio" name="bird-type" id="bird-kaadai" value="kaadai">
+                                <label for="bird-kaadai" class="bird-btn">
+                                    <span class="icon">🐦</span>
+                                    <span class="label-ta">காடை</span>
+                                    <span class="label-en">Quail</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" id="weight-input-container">
+                                <label id="weight-label" for="item-weight">எடை / Weight (Kg)</label>
+                                <div class="input-suffix">
+                                    <input type="number" id="item-weight" step="0.001" min="0.001" placeholder="0.000">
+                                    <span>Kg</span>
+                                </div>
+                                <div class="quick-weights">
+                                    <button type="button" class="btn-quick-val" data-weight="0.5">0.5 Kg</button>
+                                    <button type="button" class="btn-quick-val" data-weight="1.0">1.0 Kg</button>
+                                    <button type="button" class="btn-quick-val" data-weight="1.5">1.5 Kg</button>
+                                    <button type="button" class="btn-quick-val" data-weight="2.0">2.0 Kg</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="qty-input-container" style="display: none;">
+                                <label for="item-qty">எண்ணிக்கை / Quantity (Pcs)</label>
+                                <div class="input-suffix">
+                                    <input type="number" id="item-qty" min="1" step="1" placeholder="0">
+                                    <span>Pcs</span>
+                                </div>
+                                <div class="quick-qtys">
+                                    <button type="button" class="btn-quick-val" data-qty="2">2 Pcs</button>
+                                    <button type="button" class="btn-quick-val" data-qty="5">5 Pcs</button>
+                                    <button type="button" class="btn-quick-val" data-qty="10">10 Pcs</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="live-item-total">
+                            <span>மதிப்பு / Estimated:</span>
+                            <strong id="live-total-display">₹0.00</strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i data-lucide="plus-circle"></i> பில்லில் சேர்க்க (Add to Bill)
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: CART & THERMAL RECEIPT PREVIEW -->
+            <section class="right-panel">
+                <div class="card bill-details-card">
+                    <div class="card-header">
+                        <i data-lucide="file-text" class="header-icon text-success"></i>
+                        <h2>பில் விவரங்கள் (Current Bill)</h2>
+                    </div>
+                    
+                    <!-- Customer Details -->
+                    <div class="customer-info-grid">
+                        <div class="form-group">
+                            <label for="cust-name">வாடிக்கையாளர் பெயர் (Customer Name)</label>
+                            <input type="text" id="cust-name" placeholder="Optional">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-phone">கைபேசி எண் (Mobile Number)</label>
+                            <input type="tel" id="cust-phone" placeholder="Optional">
+                        </div>
+                    </div>
+
+                    <!-- Cart Table -->
+                    <div class="cart-table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>பொருள் (Item)</th>
+                                    <th class="text-right">அளவு (Qty/Wt)</th>
+                                    <th class="text-right">விலை (Rate)</th>
+                                    <th class="text-right">மொத்தம் (Total)</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items-body">
+                                <!-- Dynamic Cart Items -->
+                                <tr class="empty-cart-row">
+                                    <td colspan="5" class="text-center text-muted">
+                                        <i data-lucide="shopping-cart" class="empty-icon"></i>
+                                        <p>வண்டியில் பொருட்கள் இல்லை (Cart is empty)</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Bill Totals -->
+                    <div class="bill-totals-section">
+                        <div class="total-row">
+                            <span>கூட்டுத் தொகை / Subtotal:</span>
+                            <span id="bill-subtotal">₹0.00</span>
+                        </div>
+                        <div class="total-row discount-row">
+                            <label for="bill-discount">தள்ளுபடி / Discount (%):</label>
+                            <input type="number" id="bill-discount" min="0" max="100" value="0">
+                        </div>
+                        <div class="total-row grand-total-row">
+                            <span>நிகரத் தொகை / Net Total:</span>
+                            <span id="bill-net-total">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="cart-actions-grid">
+                        <button id="clear-cart-btn" class="btn btn-danger">
+                            <i data-lucide="trash-2"></i> நீக்கு (Clear)
+                        </button>
+                        <button id="print-bill-btn" class="btn btn-success btn-large">
+                            <i data-lucide="printer"></i> பிரிண்ட் (Print Bill)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- DASHBOARD & SALES HISTORY -->
+        <section class="dashboard-section no-print">
+            <!-- Daily Sales Cards -->
+            <div class="card summary-card">
+                <div class="card-header">
+                    <i data-lucide="layout-dashboard" class="header-icon text-warning"></i>
+                    <h2>இன்றைய விற்பனை நிலவரம் (Today's Sales Dashboard)</h2>
+                </div>
+                <div class="summary-grid">
+                    <div class="stat-card total-sales">
+                        <span class="stat-title">மொத்த விற்பனை (Total Revenue)</span>
+                        <strong id="stat-total-revenue">₹0</strong>
+                        <div class="stat-icon"><i data-lucide="indian-rupee"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">பிராய்லர் (Broiler Sold)</span>
+                        <strong id="stat-broiler-weight">0.000 Kg</strong>
+                        <span class="stat-sub" id="stat-broiler-count">0 Bills</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">நாட்டுக்கோழி (Country Sold)</span>
+                        <strong id="stat-naatukoli-weight">0.000 Kg</strong>
+                        <span class="stat-sub" id="stat-naatukoli-count">0 Bills</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">வான்கோழி (Turkey Sold)</span>
+                        <strong id="stat-turkey-weight">0.000 Kg</strong>
+                        <span class="stat-sub" id="stat-turkey-count">0 Bills</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">காடை (Quail Sold)</span>
+                        <strong id="stat-kaadai-qty">0 Pcs</strong>
+                        <span class="stat-sub" id="stat-kaadai-count">0 Bills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Bills Table -->
+            <div class="card history-card">
+                <div class="card-header-split">
+                    <div class="card-header">
+                        <i data-lucide="history" class="header-icon text-primary"></i>
+                        <h2>பில் வரலாறு (Bills History)</h2>
+                    </div>
+                    <button id="clear-history-btn" class="btn btn-outline-danger btn-sm">
+                        <i data-lucide="refresh-cw"></i> வரலாற்றை அழி (Clear History)
+                    </button>
+                </div>
+                <div class="history-table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>பில் எண் (Bill No)</th>
+                                <th>தேதி & நேரம் (Date & Time)</th>
+                                <th>வாடிக்கையாளர் (Customer)</th>
+                                <th class="text-right">மொத்த தொகை (Net Amt)</th>
+                                <th class="text-center">செயல் (Actions)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-items-body">
+                            <!-- Dynamic Past Bills -->
+                            <tr class="empty-history-row">
+                                <td colspan="5" class="text-center text-muted">
+                                    <p>பில்கள் எதுவும் இல்லை (No past bills recorded)</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINT CONTAINER: HIDDEN ON SCREEN, ONLY VISIBLE DURING PRINT -->
+        <div id="print-receipt" class="print-receipt-only">
+            <!-- Content will be injected dynamically before printing -->
+        </div>
+    </div>
+    <!-- Link App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
